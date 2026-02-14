@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Program Hitung Diskon</title>
+</head>
+<body>
+
+<h2>Program Hitung Diskon</h2>
+
+Besar Pembelian (Rp): 
+<input type="number" id="belanja"><br><br>
+
+<button onclick="hitungDiskon()">Hitung</button>
+
+<p id="hasil"></p>
+
+<script>
+function hitungDiskon() {
+    let belanja = parseFloat(document.getElementById("belanja").value);
+    let diskon = 0;
+
+    if (belanja < 1000000)
+        diskon = 0;
+    else if (belanja <= 5000000)
+        diskon = belanja * 0.2;
+    else
+        diskon = belanja * 0.35;
+
+    let bayar = belanja - diskon;
+
+    document.getElementById("hasil").innerHTML =
+        "Diskon: Rp " + diskon.toLocaleString() +
+        "<br>Total Bayar: Rp " + bayar.toLocaleString();
+}
+</script>
+
+</body>
+</html>
